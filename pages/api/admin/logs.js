@@ -1,0 +1,1 @@
+import { getAdminDb } from './_firebase'; export default async function handler(req,res){ const db = getAdminDb(); if(!db) return res.json({logs:['Demo log: app started','Demo seed ran']}); const snap = await db.collection('logs').orderBy('t','desc').limit(100).get(); res.json({logs: snap.docs.map(d=>d.data().m)}); }

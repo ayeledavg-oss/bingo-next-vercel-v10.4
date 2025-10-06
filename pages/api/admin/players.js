@@ -1,0 +1,1 @@
+import { getAdminDb } from './_firebase'; export default async function handler(req,res){ const db = getAdminDb(); if(!db) return res.json({players:[{id:'demo1',username:'Liya',balance:120,banned:false},{id:'demo2',username:'Abel',balance:60,banned:false}]}); const snap = await db.collection('players').get(); res.json({players: snap.docs.map(d=>({id:d.id,...d.data()}))}); }
